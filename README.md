@@ -3,6 +3,10 @@
   Fujimod
 </h1>
 
+**[X-S20 3.30 touch emulator](docs/xs20-touch.md)**
+
+This fork includes a single-finger LCD model, a mouse-operated viewer and a local Q menu test.
+
 This repo contains open source tooling that can help developers access camera
 internals and work on mods. We’re gathering on the
 [FujiHack.org Discord](https://discord.gg/UZXDktvAZP) to collaborate.
