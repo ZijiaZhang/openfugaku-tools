@@ -1,0 +1,46 @@
+# Emulator only. Inferred for X-S20 3.30 from the X-T5 4.31 hand-off
+# and issue #1068. This skips the mask ROM, including its card selection.
+# Inferred ROM park for secondary A53s, as on X100VI. SGI 0 resumes at 0.
+secondary_wake_entry = 0x0
+pc = 0xff800000
+sp = 0xff83c000
+slot = 0xff9b0000
+stage_max_bytes = 0x3c000
+
+[power_controller_registers]
+"0" = 0x8202
+"10" = 0x0002
+
+# Use the data latch during stock setup, as on the X-T5.
+[[window_options]]
+base = 0xff907000
+set = { pad_model = "data-latch" }
+
+# Assumed ready status on four memory controllers, not measured on X-S20.
+[[device]]
+base = 0xfaf07000
+size = 0x1000
+kind = "bringup-stub"
+[device.options]
+registers = [{ offset = 0x780, mode = "constant", value = 1 }]
+
+[[device]]
+base = 0xfaf17000
+size = 0x1000
+kind = "bringup-stub"
+[device.options]
+registers = [{ offset = 0x780, mode = "constant", value = 1 }]
+
+[[device]]
+base = 0xfaf27000
+size = 0x1000
+kind = "bringup-stub"
+[device.options]
+registers = [{ offset = 0x780, mode = "constant", value = 1 }]
+
+[[device]]
+base = 0xfaf37000
+size = 0x1000
+kind = "bringup-stub"
+[device.options]
+registers = [{ offset = 0x780, mode = "constant", value = 1 }]

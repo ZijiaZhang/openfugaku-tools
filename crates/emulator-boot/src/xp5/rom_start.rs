@@ -179,6 +179,12 @@ impl Handoff {
                 ))
                 .map_err(|error| format!("card-handoff.toml: {error}")),
             ),
+            "xs20-330" => Some(
+                toml::from_str(include_str!(
+                    "../../../../catalog/firmware/xs20/3.30/xp5-boot/card-handoff.toml"
+                ))
+                .map_err(|error| format!("card-handoff.toml: {error}")),
+            ),
             "xt5-431" => Some(
                 toml::from_str(include_str!(
                     "../../../../catalog/firmware/xt5/4.31/xp5-boot/card-handoff.toml"
