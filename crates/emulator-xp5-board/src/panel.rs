@@ -740,7 +740,7 @@ pub fn connect(
             |serial| serial.status_value(route, register),
         )
     };
-    let panel = compile(
+    let mut panel = compile(
         &options,
         &names,
         &nodes,
@@ -750,6 +750,31 @@ pub fn connect(
         },
         ticks_per_second,
     )?;
+    let bus = "0xff926000";
+    if session.admit_touch(bus, &[]).is_ok() {
+        let id = String::from("touch_screen");
+        panel.confirmation.catalog.push(ControlInput {
+            id: id.clone(),
+            label: "Touch screen".into(),
+            kind: "touch".into(),
+            supported: true,
+            unavailable: None,
+            positions: None,
+            initial: None,
+            power_on_position: None,
+            relative: None,
+            width: Some(960),
+            height: Some(640),
+            stages: None,
+        });
+        panel.confirmation.interfaces.push(Interface::Touch {
+            id,
+            node: bus.into(),
+            width: 960,
+            height: 640,
+            offsets: [0, 0],
+        });
+    }
     session.install_panel(panel)?;
     inputs.use_panel(crate::session::PanelInputs {
         options,

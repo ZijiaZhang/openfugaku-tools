@@ -26,6 +26,7 @@ pub mod serial;
 pub mod uart;
 pub mod usb;
 pub mod wifi;
+mod xs20_touch;
 
 pub struct Companion {
     pub pins: mailbox::Pins,
@@ -409,6 +410,10 @@ fn register_with_resources(
                     connected_level,
                 )?),
             )?;
+        }
+        "xs20-touch-bus" => {
+            let touch = xs20_touch::Panel::new(window, resources.pins.clone())?;
+            bus.register(window.base, window.size, Box::new(touch))?;
         }
         "i2c-controller" => {
             bus.register(
@@ -1198,7 +1203,12 @@ pub fn register_all(
         .filter(|w| {
             matches!(
                 w.kind.as_str(),
-                "gpio" | "gpio-port3" | "panel-spi" | "focus-actuator" | "imaging-serial-sink"
+                "gpio"
+                    | "gpio-port3"
+                    | "panel-spi"
+                    | "focus-actuator"
+                    | "imaging-serial-sink"
+                    | "xs20-touch-bus"
             )
         })
         .map(|w| bus.at(w.base))

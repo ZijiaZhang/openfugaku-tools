@@ -1696,6 +1696,14 @@ fn block_window(
                     ),
                 ]));
             }
+            if selection.body.id == "xs20" && block.id == "gpio" {
+                irqs[0].1.push(table(vec![
+                    ("port", integer(0)),
+                    ("pin", integer(2)),
+                    ("line", integer(102)),
+                    ("active_high", toml::Value::Boolean(true)),
+                ]));
+            }
             for (key, rows) in irqs {
                 if !rows.is_empty() {
                     options.insert(key.into(), toml::Value::Array(rows));
@@ -2552,7 +2560,11 @@ fn block_window(
                     integer(time.ticks * 1_000_000_000 / ticks_per_second),
                 );
             }
-            "i2c-controller"
+            if selection.body.id == "xs20" && block.id == "i2c2" {
+                "xs20-touch-bus"
+            } else {
+                "i2c-controller"
+            }
         }
         BlockDevice::ResetGates { .. } => "imaging-reset",
         BlockDevice::GicV2 { .. } | BlockDevice::GicV3 { .. } => return Ok(None),
